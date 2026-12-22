@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#153a31">
+    <title>Library Books — your library, in good order</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Library Books home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Library<span class="brand-light">Books</span></span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> Your neighborhood library</div>
+      <button class="button button-light" id="open-add-book" type="button">
+        <span aria-hidden="true">＋</span> Add a book
+      </button>
+    </header>
+
+    <main class="page-shell">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">THE LIBRARY DESK</p>
+          <h1>A good book is<br><span>always close by.</span></h1>
+          <p class="welcome-copy">Find your next read, see what’s on the shelves, and keep borrowing moving.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="book-stack stack-one"></div>
+          <div class="book-stack stack-two"></div>
+          <div class="book-stack stack-three"></div>
+          <div class="plant">✳</div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Library overview">
+        <article class="stat-card">
+          <span class="stat-icon icon-books" aria-hidden="true">▤</span>
+          <div><p>Total books</p><strong id="stat-total">—</strong></div>
+          <span class="stat-caption">in the collection</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon icon-available" aria-hidden="true">↗</span>
+          <div><p>On the shelf</p><strong id="stat-available">—</strong></div>
+          <span class="stat-caption">ready to borrow</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon icon-borrowed" aria-hidden="true">♡</span>
+          <div><p>Checked out</p><strong id="stat-borrowed">—</strong></div>
+          <span class="stat-caption">enjoying a new home</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon icon-queue" aria-hidden="true">↻</span>
+          <div><p>In the queue</p><strong id="stat-pending">—</strong></div>
+          <span class="stat-caption">requests to process</span>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="catalog-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">TAKE A LOOK AROUND</p>
+              <h2>Explore the collection</h2>
+            </div>
+            <button class="button button-text" id="go-back" type="button" disabled>
+              <span aria-hidden="true">←</span> Previous search
+            </button>
+          </div>
+
+          <form id="search-form" class="search-row" role="search">
+            <label class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <span class="sr-only">Search books</span>
+              <input id="search-input" type="search" placeholder="Search title, author, category or ID" autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <label class="select-wrap">
+              <span class="sr-only">Filter by category</span>
+              <select id="category-filter">
+                <option value="">All categories</option>
+              </select>
+              <span aria-hidden="true">⌄</span>
+            </label>
+          </form>
+
+          <div class="catalog-meta">
+            <span id="results-label">All books</span>
+            <span class="availability-key"><i></i> Available now</span>
+          </div>
+          <div id="book-list" class="book-list" aria-live="polite"></div>
+          <div id="empty-state" class="empty-state" hidden>
+            <span aria-hidden="true">⌕</span>
+            <h3>No books found</h3>
+            <p>Try another search or add a new title to the collection.</p>
+          </div>
+        </section>
+
+        <aside class="queue-panel panel">
+          <div class="panel-heading queue-heading">
+            <div>
+              <p class="eyebrow">THE NEXT CHAPTER</p>
+              <h2>Borrowing queue</h2>
+            </div>
+            <span class="queue-count" id="queue-count">0</span>
+          </div>
+          <p class="queue-intro">Requests are handled in the order they arrive.</p>
+          <div id="request-list" class="request-list" aria-live="polite"></div>
+          <div class="queue-empty" id="queue-empty">
+            <span aria-hidden="true">✳</span>
+            <p>All caught up.<br>New requests will show up here.</p>
+          </div>
+          <button class="button button-primary process-button" id="process-request" type="button" disabled>
+            Process next request <span aria-hidden="true">→</span>
+          </button>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <span>Made for curious minds.</span>
+        <span>Library Books <i>·</i> Your collection, cared for.</span>
+      </footer>
+    </main>
+
+    <dialog id="add-book-dialog" class="book-dialog">
+      <form id="add-book-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">GROW THE COLLECTION</p>
+            <h2>Add a new book</h2>
+          </div>
+          <button class="close-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <label>Book ID<input name="id" maxlength="30" placeholder="e.g. BK-1042" required></label>
+        <label>Title<input name="title" maxlength="200" placeholder="The book’s title" required></label>
+        <label>Author<input name="author" maxlength="120" placeholder="Who wrote it?" required></label>
+        <label>Category<input name="category" maxlength="80" placeholder="e.g. Fiction" required></label>
+        <p id="form-error" class="form-error" role="alert"></p>
+        <button class="button button-primary submit-book" type="submit">Add to collection <span aria-hidden="true">→</span></button>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
